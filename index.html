@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kartik Suvarna — QA Automation Engineer &amp; SDET</title>
+    <meta
+      name="description"
+      content="Portfolio of Kartik Suvarna — QA Automation Engineer & SDET specializing in Playwright, TypeScript, mobile/API automation, migration agents, and AI-driven test workflows."
+    />
+    <meta name="author" content="Kartik Suvarna" />
+    <link rel="canonical" href="https://kartiksuvarna.me/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kartiksuvarna.me/" />
+    <meta property="og:title" content="Kartik Suvarna — QA Automation Engineer & SDET" />
+    <meta
+      property="og:description"
+      content="Playwright frameworks, AI test-migration agents, CI guardrails, and interactive QA mini-games."
+    />
+    <meta property="og:image" content="https://kartiksuvarna.me/og-image.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kartik Suvarna — QA Automation Engineer & SDET" />
+    <meta
+      name="twitter:description"
+      content="Playwright frameworks, AI test-migration agents, CI guardrails, and interactive QA mini-games."
+    />
+    <meta name="twitter:image" content="https://kartiksuvarna.me/og-image.png" />
+
+    <!-- Theme bootstrap to prevent flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ks_theme');
+          var theme = saved === 'dark' || saved === 'light'
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Playwright artifacts
+playwright-report/
+test-results/
+
+# Local raw originals (optional - remove lines if you want them tracked)
+# profile.png
+# yeti-photo.jpg
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
