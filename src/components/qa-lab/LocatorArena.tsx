@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, RefreshCw, RotateCcw, XCircle } from 'lucide-react';
+import { CheckCircle2, RefreshCw, RotateCcw, XCircle } from 'lucide-react';
 import { LOCATOR_ROUNDS } from '../../data/games';
 
 interface LocatorArenaProps {
@@ -50,20 +50,18 @@ export function LocatorArena({ bestScore, onComplete }: LocatorArenaProps) {
   if (finished) {
     const verdict =
       score === total
-        ? 'Rock-solid locator instincts — zero flaky selectors.'
+        ? 'Every locator picked survives UI refactors cleanly.'
         : score >= 4
-          ? 'Strong suite. Most of your selectors survive UI refactors.'
-          : 'Good warmup — lean on roles, labels, and scoped contracts over CSS/XPath.';
+          ? 'Strong instincts — most selectors hold up when markup shifts.'
+          : 'Try favoring user-facing roles, labels, and scoped contracts over CSS or XPath.';
 
     return (
-      <div className="py-6 text-center">
-        <div className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent)]">
-          SUITE COMPLETE · LOCATOR ARENA
-        </div>
-        <div className="mt-4 font-mono text-4xl font-bold text-[var(--ink)] tabular-nums">
+      <div className="py-8 text-center">
+        <p className="text-xs font-medium text-[var(--ink-muted)]">Locator Arena complete</p>
+        <div className="mt-3 font-mono text-4xl font-medium text-[var(--ink)] tabular-nums">
           {score} / {total}
         </div>
-        <p className="mx-auto mt-2 max-w-md text-sm text-[var(--ink-secondary)]">
+        <p className="mx-auto mt-3 max-w-md text-sm text-[var(--ink-secondary)]">
           {verdict}
         </p>
         {bestScore && (
@@ -74,10 +72,10 @@ export function LocatorArena({ bestScore, onComplete }: LocatorArenaProps) {
         <button
           type="button"
           onClick={handleReset}
-          className="mt-6 inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] cursor-pointer"
+          className="btn-primary mt-6 inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium cursor-pointer"
         >
-          <RotateCcw className="h-4 w-4" aria-hidden="true" />
-          Play Again
+          <RotateCcw className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+          Play again
         </button>
       </div>
     );
@@ -85,52 +83,52 @@ export function LocatorArena({ bestScore, onComplete }: LocatorArenaProps) {
 
   return (
     <div>
-      {/* Header status bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+      {/* Header row */}
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
         <div>
-          <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)] tabular-nums">
+          <p className="text-xs text-[var(--ink-muted)] tabular-nums">
             Round {roundIdx + 1} of {total} · {round.title}
-          </div>
-          <h3 className="mt-1 text-base font-bold text-[var(--ink)]">
+          </p>
+          <h3 className="mt-1.5 text-lg font-medium text-[var(--ink)]">
             {round.target}
           </h3>
-          <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+          <p className="mt-1 text-sm text-[var(--ink-secondary)]">
             {round.context}
           </p>
         </div>
-        <div className="font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
-          Score: {score}/{total}
-        </div>
+        <span className="font-mono text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
+          Score {score}/{total}
+        </span>
       </div>
 
       {/* DOM snippet + refactor toggle */}
-      <div className="mt-5">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-[11px] font-medium text-[var(--ink-muted)]">
-            {showRefactor ? 'AFTER UI REFACTOR (DOM mutated)' : 'BEFORE REFACTOR (current DOM)'}
+      <div className="mt-6">
+        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs text-[var(--ink-muted)]">
+            {showRefactor ? 'After UI refactor (DOM mutated)' : 'Current DOM markup'}
           </span>
           <button
             type="button"
             onClick={() => setShowRefactor((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer"
+            className="btn-secondary inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium cursor-pointer"
           >
-            <RefreshCw className="h-3 w-3" aria-hidden="true" />
-            {showRefactor ? 'Show Original DOM' : 'Simulate Refactor'}
+            <RefreshCw className="h-3.5 w-3.5 text-[var(--ink-muted)]" strokeWidth={1.5} aria-hidden="true" />
+            {showRefactor ? 'Show original DOM' : 'Simulate refactor'}
           </button>
         </div>
 
-        <pre className="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--code-bg)] p-4 text-xs leading-relaxed text-[var(--code-ink)]">
+        <pre className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--code-bg)] p-4 text-[13px] leading-relaxed text-[var(--code-ink)]">
           <code>{showRefactor ? round.htmlAfter : round.htmlBefore}</code>
         </pre>
         {showRefactor && (
-          <p className="mt-2 font-mono text-[11px] text-[var(--warn)]">
+          <p className="mt-2.5 text-xs text-[var(--warn)]">
             Refactor diff: {round.refactorNote}
           </p>
         )}
       </div>
 
-      {/* Options grid */}
-      <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
+      {/* Candidate locators */}
+      <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2">
         {round.options.map((opt) => {
           const isPicked = selectedId === opt.id;
           const isBest = opt.rating === 'best';
@@ -142,7 +140,7 @@ export function LocatorArena({ bestScore, onComplete }: LocatorArenaProps) {
             } else if (isPicked) {
               stateClasses = 'border-[var(--fail)] bg-[var(--fail-soft)]';
             } else {
-              stateClasses = 'border-[var(--border)] bg-[var(--bg)] opacity-70';
+              stateClasses = 'border-[var(--border)] bg-[var(--bg)] opacity-60';
             }
           }
 
@@ -152,28 +150,30 @@ export function LocatorArena({ bestScore, onComplete }: LocatorArenaProps) {
               type="button"
               onClick={() => handleSelect(opt.id)}
               disabled={isAnswered}
-              className={`rounded-lg border p-3.5 text-left transition-colors ${stateClasses} ${
+              className={`rounded-lg border p-4 text-left transition-colors duration-150 ease-ui ${stateClasses} ${
                 isAnswered ? 'cursor-default' : 'cursor-pointer'
               }`}
             >
-              <div className="flex items-start justify-between gap-2">
-                <code className="text-xs font-medium text-[var(--ink)] break-all">
+              <div className="flex items-start justify-between gap-3">
+                <code className="text-xs leading-relaxed text-[var(--ink)] break-all">
                   {opt.code}
                 </code>
                 {isAnswered && isBest && (
                   <CheckCircle2
                     className="h-4 w-4 shrink-0 text-[var(--accent)]"
+                    strokeWidth={1.5}
                     aria-hidden="true"
                   />
                 )}
                 {isAnswered && isPicked && !isBest && (
                   <XCircle
                     className="h-4 w-4 shrink-0 text-[var(--fail)]"
+                    strokeWidth={1.5}
                     aria-hidden="true"
                   />
                 )}
               </div>
-              <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+              <div className="mt-2 flex items-center justify-between text-xs text-[var(--ink-muted)]">
                 <span>{opt.label}</span>
                 {isAnswered && (
                   <span className={opt.survivesRefactor ? 'text-[var(--accent)]' : 'text-[var(--fail)]'}>
@@ -186,27 +186,23 @@ export function LocatorArena({ bestScore, onComplete }: LocatorArenaProps) {
         })}
       </div>
 
-      {/* Feedback & next action */}
+      {/* Feedback row */}
       {isAnswered && chosenOption && (
-        <div className="mt-5 flex flex-col gap-4 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-sm">
-            <div className="font-mono text-xs font-semibold">
+        <div className="mt-6 flex flex-col gap-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="text-xs font-medium">
               {chosenOption.rating === 'best' ? (
-                <span className="text-[var(--accent)]">PASS · Most resilient choice</span>
+                <span className="text-[var(--accent)]">Pass — most resilient choice</span>
               ) : (
-                <span className="text-[var(--fail)]">FAIL · Fragile under DOM change</span>
+                <span className="text-[var(--fail)]">Fragile under DOM change</span>
               )}
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            <p className="mt-1.5 max-w-[64ch] text-xs leading-relaxed text-[var(--ink-secondary)]">
               {chosenOption.reason}
               {chosenOption.rating !== 'best' && (
                 <>
                   {' '}
-                  Better:{' '}
-                  <code className="font-mono text-[var(--ink)]">
-                    {round.options.find((o) => o.rating === 'best')?.label}
-                  </code>
-                  .
+                  Better choice: <span className="font-medium text-[var(--ink)]">{round.options.find((o) => o.rating === 'best')?.label}</span>.
                 </>
               )}
             </p>
@@ -215,10 +211,9 @@ export function LocatorArena({ bestScore, onComplete }: LocatorArenaProps) {
           <button
             type="button"
             onClick={handleNext}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] cursor-pointer"
+            className="accent-solid inline-flex h-9 shrink-0 items-center justify-center rounded-lg px-4 text-xs font-medium cursor-pointer"
           >
-            {roundIdx + 1 >= total ? 'Finish Suite' : 'Next Round'}
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            {roundIdx + 1 >= total ? 'Finish suite' : 'Next round'}
           </button>
         </div>
       )}

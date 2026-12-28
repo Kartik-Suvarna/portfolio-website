@@ -2,6 +2,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ImpactStrip } from './components/ImpactStrip';
 import { Experience } from './components/Experience';
+import { CoeFeature } from './components/CoeFeature';
 import { FeaturedProject } from './components/FeaturedProject';
 import { SkillsMatrix } from './components/SkillsMatrix';
 import { QaLab } from './components/qa-lab/QaLab';
@@ -16,7 +17,7 @@ export default function App() {
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[var(--accent)] focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-[var(--accent-ink)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--btn-primary-bg)] focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-[var(--btn-primary-ink)]"
       >
         Skip to content
       </a>
@@ -27,6 +28,7 @@ export default function App() {
         <Hero />
         <ImpactStrip />
         <Experience />
+        <CoeFeature />
         <FeaturedProject />
         <SkillsMatrix />
         <QaLab />

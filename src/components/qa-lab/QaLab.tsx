@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bug, Check, Copy, Crosshair, SlidersHorizontal, Trophy } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { useBestScores, type GameId } from '../../hooks/useBestScores';
 import { LocatorArena } from './LocatorArena';
 import { SpotTheBug } from './SpotTheBug';
@@ -9,29 +9,21 @@ const GAMES: {
   id: GameId;
   title: string;
   subtitle: string;
-  icon: typeof Crosshair;
-  totalLabel: string;
 }[] = [
   {
     id: 'locator',
     title: 'Locator Arena',
-    subtitle: 'Playwright resilience',
-    icon: Crosshair,
-    totalLabel: '6 rounds',
+    subtitle: 'Playwright resilience · 6 rounds',
   },
   {
     id: 'bugs',
     title: 'Spot the Bug',
-    subtitle: 'Interactive UI audit',
-    icon: Bug,
-    totalLabel: '5 widgets',
+    subtitle: 'Interactive UI audit · 5 widgets',
   },
   {
     id: 'boundary',
     title: 'Boundary Blitz',
-    subtitle: 'Edge-case sprint',
-    icon: SlidersHorizontal,
-    totalLabel: '6 specs',
+    subtitle: 'Edge-case sprint · 6 specs',
   },
 ];
 
@@ -65,125 +57,118 @@ export function QaLab() {
   return (
     <section
       id="qa-lab"
-      className="section-rule mx-auto max-w-[1120px] px-5 py-16 sm:px-8 sm:py-20"
+      className="border-t border-b border-[var(--border)] bg-[var(--surface-subtle)]"
     >
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--accent)]">
-            04 · Interactive QA Lab
-          </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
-            Three Quick QA Challenges
-          </h2>
-          <p className="mt-2 max-w-[60ch] text-sm text-[var(--ink-secondary)]">
-            Client-side mini-games built around real SDET habits — resilient Playwright locators, exploratory bug hunting, and boundary-value testing. Best scores save locally in your browser.
-          </p>
+      <div className="mx-auto max-w-[1160px] px-6 py-20 sm:px-8 sm:py-28">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="text-3xl font-medium tracking-[-0.02em] text-[var(--ink)] sm:text-4xl">
+              QA Lab
+            </h2>
+            <p className="mt-3 max-w-[56ch] text-base leading-[1.6] text-[var(--ink-secondary)]">
+              Three short browser challenges built around real SDET habits. Scores save locally in your browser.
+            </p>
+          </div>
+
+          {hasAnyScore && (
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-xs text-[var(--ink-secondary)] tabular-nums">
+                Best total: {totalBest}
+              </span>
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="btn-secondary inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium cursor-pointer"
+              >
+                {copiedSummary ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[var(--accent)]" strokeWidth={1.5} aria-hidden="true" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5 text-[var(--ink-muted)]" strokeWidth={1.5} aria-hidden="true" />
+                    Share scores
+                  </>
+                )}
+              </button>
+            </div>
+          )}
         </div>
 
-        {hasAnyScore && (
-          <div className="flex items-center gap-2 self-start sm:self-end">
-            <div className="inline-flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 font-mono text-xs text-[var(--ink)] tabular-nums">
-              <Trophy className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-              Best total: {totalBest}
-            </div>
-            <button
-              type="button"
-              onClick={handleCopySummary}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1.5 font-mono text-xs text-[var(--ink-secondary)] hover:text-[var(--ink)] cursor-pointer"
-            >
-              {copiedSummary ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-                  Copied
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                  Share
-                </>
-              )}
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* Game selector tabs */}
-      <div
-        role="tablist"
-        aria-label="QA Lab mini-games"
-        className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3"
-      >
-        {GAMES.map((game) => {
-          const Icon = game.icon;
-          const isActive = activeGame === game.id;
-          const best = bestScores[game.id];
-          return (
-            <button
-              key={game.id}
-              type="button"
-              role="tab"
-              id={`qalab-tab-${game.id}`}
-              aria-selected={isActive}
-              aria-controls={`qalab-panel-${game.id}`}
-              onClick={() => setActiveGame(game.id)}
-              className={`flex items-start justify-between rounded-xl border p-4 text-left transition-colors cursor-pointer ${
-                isActive
-                  ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
-                  : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)]'
-              }`}
-            >
-              <div className="flex items-start gap-3">
-                <div
-                  className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
+        {/* Interactive game workbench */}
+        <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+          {/* Clean underline tab bar */}
+          <div
+            role="tablist"
+            aria-label="QA Lab mini-games"
+            className="flex flex-col divide-y divide-[var(--border)] border-b border-[var(--border)] sm:flex-row sm:divide-x sm:divide-y-0"
+          >
+            {GAMES.map((game) => {
+              const isActive = activeGame === game.id;
+              const best = bestScores[game.id];
+              return (
+                <button
+                  key={game.id}
+                  type="button"
+                  role="tab"
+                  id={`qalab-tab-${game.id}`}
+                  aria-selected={isActive}
+                  aria-controls={`qalab-panel-${game.id}`}
+                  onClick={() => setActiveGame(game.id)}
+                  className={`relative flex flex-1 items-center justify-between gap-3 px-6 py-4 text-left transition-colors duration-150 ease-ui cursor-pointer ${
                     isActive
-                      ? 'border-[var(--accent)] bg-[var(--surface)] text-[var(--accent)]'
-                      : 'border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--ink-secondary)]'
+                      ? 'bg-[var(--surface)] text-[var(--ink)]'
+                      : 'bg-[var(--bg)] text-[var(--ink-secondary)] hover:text-[var(--ink)]'
                   }`}
                 >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-[var(--ink)]">{game.title}</div>
-                  <div className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                    {game.subtitle} · {game.totalLabel}
+                  {isActive && (
+                    <span
+                      className="absolute right-0 bottom-0 left-0 h-0.5 bg-[var(--accent)]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <div>
+                    <div className="text-sm font-medium">{game.title}</div>
+                    <div className="mt-0.5 text-xs text-[var(--ink-muted)]">{game.subtitle}</div>
                   </div>
-                </div>
-              </div>
-              {best && (
-                <span className="rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)] tabular-nums">
-                  {best.score}/{best.total}
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
+                  {best && (
+                    <span className="font-mono text-xs font-medium text-[var(--accent)] tabular-nums">
+                      {best.score}/{best.total}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
-      {/* Active game panel */}
-      <div
-        role="tabpanel"
-        id={`qalab-panel-${activeGame}`}
-        aria-labelledby={`qalab-tab-${activeGame}`}
-        className="surface-card rounded-xl p-5 sm:p-7"
-      >
-        {activeGame === 'locator' && (
-          <LocatorArena
-            bestScore={bestScores.locator}
-            onComplete={(score, total) => recordScore('locator', score, total)}
-          />
-        )}
-        {activeGame === 'bugs' && (
-          <SpotTheBug
-            bestScore={bestScores.bugs}
-            onComplete={(score, total) => recordScore('bugs', score, total)}
-          />
-        )}
-        {activeGame === 'boundary' && (
-          <BoundaryBlitz
-            bestScore={bestScores.boundary}
-            onComplete={(score, total) => recordScore('boundary', score, total)}
-          />
-        )}
+          {/* Active game panel */}
+          <div
+            role="tabpanel"
+            id={`qalab-panel-${activeGame}`}
+            aria-labelledby={`qalab-tab-${activeGame}`}
+            className="p-6 sm:p-8"
+          >
+            {activeGame === 'locator' && (
+              <LocatorArena
+                bestScore={bestScores.locator}
+                onComplete={(score, total) => recordScore('locator', score, total)}
+              />
+            )}
+            {activeGame === 'bugs' && (
+              <SpotTheBug
+                bestScore={bestScores.bugs}
+                onComplete={(score, total) => recordScore('bugs', score, total)}
+              />
+            )}
+            {activeGame === 'boundary' && (
+              <BoundaryBlitz
+                bestScore={bestScores.boundary}
+                onComplete={(score, total) => recordScore('boundary', score, total)}
+              />
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );

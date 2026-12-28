@@ -1,47 +1,57 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f6f5f1;
+  /* Cool neutral ramp matched to studio portrait backdrop */
+  --bg: #f4f5f6;
   --surface: #ffffff;
-  --surface-subtle: #efede6;
-  --ink: #111827;
-  --ink-secondary: #4b5563;
-  --ink-muted: #6b7280;
-  --border: #dedcd4;
-  --border-strong: #c7c4b9;
-  --accent: #0f766e;
-  --accent-hover: #0d665f;
-  --accent-soft: #e6f4f2;
-  --accent-ink: #ffffff;
-  --warn: #b45309;
-  --warn-soft: #fef3e2;
-  --fail: #be123c;
-  --fail-soft: #fdecef;
-  --code-bg: #151922;
-  --code-ink: #e5e7eb;
-  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --surface-subtle: #ebedef;
+  --ink: #141619;
+  --ink-secondary: #4a515a;
+  --ink-muted: #646c77;
+  --border: rgba(20, 22, 25, 0.09);
+  --border-strong: rgba(20, 22, 25, 0.18);
+
+  /* Primary buttons use solid ink on light, chalk on dark */
+  --btn-primary-bg: #141619;
+  --btn-primary-hover: #272b31;
+  --btn-primary-ink: #f8f9fa;
+
+  /* Single restrained petrol-teal accent for active states & semantic pass */
+  --accent: #0e635c;
+  --accent-soft: rgba(14, 99, 92, 0.08);
+  --warn: #9a5308;
+  --warn-soft: rgba(154, 83, 8, 0.09);
+  --fail: #b4233d;
+  --fail-soft: rgba(180, 35, 61, 0.08);
+
+  --code-bg: #14161a;
+  --code-ink: #e7e9ee;
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
-  --bg: #0f1115;
-  --surface: #161a22;
-  --surface-subtle: #1d222d;
+  --bg: #101216;
+  --surface: #171a20;
+  --surface-subtle: #1e222a;
   --ink: #eceef2;
-  --ink-secondary: #a1a8b6;
-  --ink-muted: #7c8596;
-  --border: #262b36;
-  --border-strong: #373f4f;
-  --accent: #2dd4bf;
-  --accent-hover: #5eead4;
-  --accent-soft: rgba(45, 212, 191, 0.12);
-  --accent-ink: #081211;
-  --warn: #fbbf24;
-  --warn-soft: rgba(251, 191, 36, 0.12);
-  --fail: #fb7185;
-  --fail-soft: rgba(251, 113, 133, 0.12);
-  --code-bg: #0a0c10;
-  --code-ink: #e5e7eb;
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --ink-secondary: #a4abb6;
+  --ink-muted: #7f8794;
+  --border: rgba(236, 238, 242, 0.09);
+  --border-strong: rgba(236, 238, 242, 0.18);
+
+  --btn-primary-bg: #eceef2;
+  --btn-primary-hover: #d8dce3;
+  --btn-primary-ink: #101216;
+
+  --accent: #52c0b3;
+  --accent-soft: rgba(82, 192, 179, 0.11);
+  --warn: #e6a94b;
+  --warn-soft: rgba(230, 169, 75, 0.12);
+  --fail: #eb6f84;
+  --fail-soft: rgba(235, 111, 132, 0.12);
+
+  --code-bg: #0b0d11;
+  --code-ink: #e7e9ee;
 }
 
 @layer base {
@@ -58,6 +68,7 @@
     margin: 0;
     background-color: var(--bg);
     color: var(--ink);
+    font-weight: 400;
     overflow-x: hidden;
   }
 
@@ -82,19 +93,76 @@
   font-variant-numeric: tabular-nums;
 }
 
-.surface-card {
+/* Single purposeful entrance on initial paint */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: riseIn 420ms var(--ease-ui) both;
+}
+
+.hero-enter-delay {
+  animation: riseIn 460ms var(--ease-ui) 60ms both;
+}
+
+.ease-ui {
+  transition-timing-function: var(--ease-ui);
+}
+
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  transition: background-color 150ms var(--ease-ui), transform 140ms var(--ease-ui);
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-primary-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
   background-color: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui), transform 140ms var(--ease-ui);
 }
 
-.surface-subtle {
+.btn-secondary:hover {
   background-color: var(--surface-subtle);
-  border: 1px solid var(--border);
+  border-color: var(--ink-muted);
 }
 
-.section-rule {
-  border-top: 1px solid var(--border);
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.accent-solid {
+  background-color: var(--accent);
+  color: #ffffff;
+  transition: opacity 150ms var(--ease-ui), transform 140ms var(--ease-ui);
+}
+
+[data-theme="dark"] .accent-solid {
+  color: #0b1917;
+}
+
+.accent-solid:hover {
+  opacity: 0.92;
+}
+
+.accent-solid:active {
+  transform: scale(0.98);
 }
 
 @media (prefers-reduced-motion: reduce) {

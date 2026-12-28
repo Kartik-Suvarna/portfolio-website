@@ -21,7 +21,6 @@ export interface ExperienceItem {
 
 export interface PipelineStage {
   id: string;
-  step: string;
   title: string;
   short: string;
   description: string;
@@ -45,9 +44,9 @@ export interface EducationItem {
 export const PROFILE = {
   name: 'Kartik Suvarna',
   domain: 'kartiksuvarna.me',
-  title: 'QA Automation Engineer & SDET',
-  location: 'Mumbai, Maharashtra, India',
-  availability: 'Automation COE · Capgemini',
+  title: 'QA Automation Engineer and SDET',
+  location: 'Mumbai, India',
+  availability: 'Automation COE at Capgemini',
   email: 'kar7ik28@gmail.com',
   phone: '+91 99205 56987',
   phoneHref: 'tel:+919920556987',
@@ -57,9 +56,9 @@ export const PROFILE = {
   linkedinHandle: 'in/kartik-suvarna',
   resumeUrl: '/Kartik_Suvarna_QA_Resume.pdf',
   heroSummary:
-    'I build Playwright frameworks, test-migration agents, and multi-agent QA workflows that cut manual validation and keep enterprise releases moving.',
+    'I build Playwright frameworks, test-migration agents, and multi-agent QA workflows that replace manual validation and keep enterprise releases moving.',
   aboutNote:
-    'Recognized inside the Automation COE as a Playwright and AI Automation Subject Matter Expert (SME) — contributing to technical interviewing, hands-on training, and practical quality engineering across web, mobile, and API stacks.',
+    'Recognized inside the Automation COE as a Playwright and AI Automation Subject Matter Expert — contributing to technical interviewing, hands-on training, and practical quality engineering across web, mobile, and API stacks.',
 } as const;
 
 export const METRICS: Metric[] = [
@@ -71,7 +70,7 @@ export const METRICS: Metric[] = [
   {
     value: '70%+',
     label: 'Manual effort reduced',
-    context: '2-engineer team supporting weekly deploys',
+    context: 'Two-engineer team supporting weekly deploys',
   },
   {
     value: '60%',
@@ -81,7 +80,7 @@ export const METRICS: Metric[] = [
   {
     value: '70+',
     label: 'Salesforce modules',
-    context: 'Automated with reusable POMs (-60% regression)',
+    context: 'Reusable POMs, 60% less regression time',
   },
 ];
 
@@ -90,11 +89,11 @@ export const EXPERIENCE: ExperienceItem[] = [
     id: 'capgemini',
     company: 'Capgemini',
     role: 'Software Engineer',
-    team: 'Automation COE & Client Engagements',
+    team: 'Automation COE and Client Engagements',
     period: 'Aug 2025 – Present',
     location: 'Mumbai, India',
     summary:
-      'Delivering enterprise web, mobile, and API test automation alongside AI-assisted migration tools and multi-agent workflows across retail, supply-chain, and CRM engagements.',
+      'Delivering enterprise web, mobile, and API test automation alongside migration agents and multi-agent workflows across retail, supply-chain, and CRM engagements.',
     highlights: [
       {
         text: 'Built a Playwright framework from scratch for a retail Shopify migration spanning 1,000+ stores, enabling a two-engineer QA team to support weekly deployments.',
@@ -138,13 +137,13 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: 'Apr 2024 – Mar 2025',
     location: 'Mumbai, India',
     summary:
-      'Built an internal catalogue and quotation-to-order platform from the database up — paired with automated unit, API, and Playwright end-to-end regression checks.',
+      'Built an internal catalogue and quotation-to-order platform from the database up, paired with automated unit, API, and Playwright end-to-end regression checks.',
     highlights: [
       {
         text: 'Developed a Python/FastAPI service backed by PostgreSQL for 5,000+ metallic parts and hose-pipe SKUs with search by part number, material, dimensions, and live stock.',
       },
       {
-        text: 'Built a quotation-to-order workflow with customer-specific pricing, stock checks, and order-status tracking — replacing spreadsheet handoffs with a shared web app.',
+        text: 'Built a quotation-to-order workflow with customer-specific pricing, stock checks, and order-status tracking, replacing spreadsheet handoffs with a shared web app.',
       },
       {
         text: 'Implemented unit, API integration, and Playwright E2E tests covering search, quotation calculations, and order creation, gated via GitHub Actions before deployment.',
@@ -167,69 +166,59 @@ export const EXPERIENCE: ExperienceItem[] = [
 
 export const AGENT_PROJECT = {
   title: 'AI-Driven Test Automation Agent',
-  tag: 'Personal Project',
+  tag: 'Personal project',
   summary:
-    'A phased agent workflow built with Playwright CLI and GitHub Copilot that converts natural-language test scenarios into executable Playwright scripts — featuring CLI reconnaissance, self-healing locators, automated reporting, and execution guardrails.',
-  metrics: [
-    'Natural language → executable .spec.ts',
-    'Self-healing locator recovery',
-    'Built-in execution guardrails & reporting',
-  ],
+    'A phased agent workflow built with Playwright CLI and GitHub Copilot that turns plain-English test scenarios into executable Playwright scripts, with CLI reconnaissance, locator recovery, reporting, and execution guardrails.',
   stages: [
     {
       id: 'recon',
-      step: '01',
       title: 'Recon',
       short: 'CLI DOM discovery',
       description:
         'Runs Playwright CLI reconnaissance against the target flow to capture accessible roles, labels, and state transitions before writing a single line of test code.',
-      input: 'Plain-English scenario + target URL',
-      output: 'Structured DOM snapshot & verified locator candidates',
-      tools: ['Playwright CLI', 'Accessibility Tree'],
+      input: 'Plain-English scenario and target URL',
+      output: 'Structured DOM snapshot and verified locator candidates',
+      tools: ['Playwright CLI', 'Accessibility tree'],
     },
     {
       id: 'generate',
-      step: '02',
       title: 'Generate',
       short: 'Resilient script authoring',
       description:
         'Uses GitHub Copilot guided by prompt constraints to emit maintainable TypeScript specs anchored on user-facing locators (getByRole, getByLabel) rather than brittle XPath.',
-      input: 'Scenario steps + discovered locator map',
+      input: 'Scenario steps and discovered locator map',
       output: 'Executable Playwright TypeScript spec',
-      tools: ['GitHub Copilot', 'Prompt Engineering', 'TypeScript'],
+      tools: ['GitHub Copilot', 'Prompt engineering', 'TypeScript'],
     },
     {
       id: 'execute',
-      step: '03',
       title: 'Execute',
-      short: 'Headless run & capture',
+      short: 'Headless run and capture',
       description:
         'Executes the generated test suite in an isolated browser context, recording pass/fail status, trace artifacts, screenshots, and console errors automatically.',
       input: 'Generated .spec.ts suite',
-      output: 'Trace, screenshots & structured run report',
-      tools: ['Playwright Test', 'Automated Reporting'],
+      output: 'Trace, screenshots, and structured run report',
+      tools: ['Playwright Test', 'Automated reporting'],
     },
     {
       id: 'heal',
-      step: '04',
       title: 'Self-Heal',
       short: 'Locator recovery loop',
       description:
         'When a selector breaks after a UI shift, the recovery step re-inspects the live accessibility tree, ranks semantically equivalent targets, and proposes a clean patch.',
-      input: 'Failed locator error + fresh DOM snapshot',
+      input: 'Failed locator error and fresh DOM snapshot',
       output: 'Recovered locator diff flagged for review',
-      tools: ['Locator Recovery', 'Playwright CLI'],
+      tools: ['Locator recovery', 'Playwright CLI'],
     },
     {
       id: 'guardrails',
-      step: '05',
       title: 'Guardrails',
-      short: 'Safe human-in-the-loop',
+      short: 'Human-in-the-loop safety',
       description:
         'Constrains destructive actions, retry caps, and assertion integrity so the agent cannot silently weaken checks or loop endlessly on real application defects.',
-      input: 'Candidate patch & execution policy',
+      input: 'Candidate patch and execution policy',
       output: 'Verified artifact or explicit failure escalation',
-      tools: ['Execution Guardrails', 'Policy Checks'],
+      tools: ['Execution guardrails', 'Policy checks'],
     },
   ] satisfies PipelineStage[],
 };
@@ -240,7 +229,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: ['TypeScript', 'JavaScript', 'Java', 'Python', 'SQL'],
   },
   {
-    category: 'Automation & API Testing',
+    category: 'Automation and API testing',
     items: [
       'Playwright',
       'Selenium',
@@ -254,33 +243,33 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    category: 'Testing Expertise',
+    category: 'Testing expertise',
     items: [
       'Functional',
       'Regression',
       'Integration',
       'API',
       'Mobile',
-      'Cross-Browser',
-      'E2E Testing',
-      'Test Case Design',
-      'STLC / SDLC',
+      'Cross-browser',
+      'E2E testing',
+      'Test case design',
+      'STLC and SDLC',
     ],
   },
   {
-    category: 'Backend, Data & Architecture',
+    category: 'Backend, data, and architecture',
     items: [
       'FastAPI',
       'PostgreSQL',
       'REST APIs',
       'JSON',
       'Page Object Model (POM)',
-      'Playwright Fixtures',
-      'Data-Driven Testing',
+      'Playwright fixtures',
+      'Data-driven testing',
     ],
   },
   {
-    category: 'AI & Agentic Development',
+    category: 'AI and agentic development',
     items: [
       'GitHub Copilot',
       'Claude',
@@ -289,11 +278,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Playwright CLI',
       'Playwright MCP',
       'BMAD Framework',
-      'Prompt Engineering',
+      'Prompt engineering',
     ],
   },
   {
-    category: 'Tools & Platforms',
+    category: 'Tools and platforms',
     items: [
       'Git',
       'GitHub Actions',
