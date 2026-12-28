@@ -33,8 +33,8 @@ export function AgentWorkbench() {
         </Reveal>
 
         <Reveal delay={0.08} className="mt-10 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
-          {/* Progress track across all 5 stages */}
-          <div className="h-[2px] w-full bg-[var(--border)]" aria-hidden="true">
+          {/* Progress track across all 5 stages with subtle live sweep */}
+          <div className="agent-progress-sheen h-[2px] w-full bg-[var(--border)]" aria-hidden="true">
             <motion.div
               className="h-full bg-[var(--accent)]"
               animate={{ width: `${progressPercent}%` }}

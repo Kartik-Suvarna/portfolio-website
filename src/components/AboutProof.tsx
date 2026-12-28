@@ -1,11 +1,19 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Maximize2, X } from 'lucide-react';
 import { METRICS, PROFILE } from '../data/portfolio';
 import { AnimatedCounter, EASE_UI, Reveal } from './MotionPrimitives';
 
 export function AboutProof() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const photoY = useTransform(scrollYProgress, [0, 1], prefersReduced ? [0, 0] : [20, -20]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -19,12 +27,14 @@ export function AboutProof() {
   return (
     <section
       id="about"
+      ref={sectionRef}
       aria-label="About Kartik Suvarna and key outcomes"
       className="border-t border-b border-[var(--border)] bg-[var(--surface-subtle)]"
     >
       <div className="mx-auto max-w-[1160px] px-6 py-20 sm:px-8 sm:py-24">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
+          <motion.div style={{ y: photoY }} className="lg:col-span-5">
+            <Reveal>
             <figure>
               <button
                 type="button"
@@ -52,7 +62,8 @@ export function AboutProof() {
                 With the Sogeti BU mascot and TMap books at Capgemini, Mumbai
               </figcaption>
             </figure>
-          </Reveal>
+            </Reveal>
+          </motion.div>
 
           <Reveal delay={0.08} className="lg:col-span-7">
             <h2 className="text-3xl font-medium tracking-[-0.02em] text-[var(--ink)] sm:text-4xl">

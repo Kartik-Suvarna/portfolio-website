@@ -1,6 +1,7 @@
 import { MotionConfig } from 'motion/react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { ToolMarquee } from './components/ToolMarquee';
 import { AboutProof } from './components/AboutProof';
 import { CaseStudies } from './components/CaseStudies';
 import { AgentWorkbench } from './components/AgentWorkbench';
@@ -27,6 +28,7 @@ export default function App() {
 
         <main id="main-content">
           <Hero />
+          <ToolMarquee />
           <AboutProof />
           <CaseStudies />
           <AgentWorkbench />

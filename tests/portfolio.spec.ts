@@ -15,21 +15,28 @@ test.describe('kartiksuvarna.me v3 portfolio smoke suite', () => {
 
     await expect(page.getByRole('heading', { level: 1, name: 'Kartik Suvarna' })).toBeVisible();
 
-    // Portrait and Sogeti Yeti photo load cleanly
+    // Portrait and Sogeti Yeti photo load cleanly (auto-retry until image decode completes)
     const profileImg = page.getByRole('img', { name: /Portrait of Kartik Suvarna/i });
     await expect(profileImg).toBeVisible();
-    expect(await profileImg.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    await expect
+      .poll(() => profileImg.evaluate((el: HTMLImageElement) => el.naturalWidth))
+      .toBeGreaterThan(0);
 
     const yetiImg = page.getByRole('img', { name: /Sogeti Yeti mascot/i });
     await yetiImg.scrollIntoViewIfNeeded();
     await expect(yetiImg).toBeVisible();
-    expect(await yetiImg.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    await expect
+      .poll(() => yetiImg.evaluate((el: HTMLImageElement) => el.naturalWidth))
+      .toBeGreaterThan(0);
 
     // Lightbox opens and closes cleanly
     await page.getByRole('button', { name: /Enlarge photo with the Sogeti Yeti mascot/i }).click();
     await expect(page.getByRole('dialog', { name: /Photo with Sogeti Yeti mascot/i })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toBeHidden();
+
+    // Tool marquee ribbon renders cleanly
+    await expect(page.getByRole('region', { name: 'Core tools and platforms' })).toBeVisible();
 
     // Official downloaded SVG logos respond 200 OK
     for (const logo of ['playwright.svg', 'java.svg', 'salesforce.svg', 'browserstack.svg']) {
