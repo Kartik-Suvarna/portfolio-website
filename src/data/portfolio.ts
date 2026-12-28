@@ -1,10 +1,35 @@
+import type { LogoKey } from '../components/ToolLogo';
+
 export interface Metric {
-  value: string;
+  target: number;
+  suffix: string;
+  formatComma?: boolean;
   label: string;
   context: string;
 }
 
-export interface ExperienceItem {
+export interface HeroCheck {
+  file: string;
+  detail: string;
+  status: string;
+}
+
+export type CaseStudyTag = 'Playwright' | 'AI & Agents' | 'Full-stack';
+
+export interface CaseStudy {
+  id: string;
+  title: string;
+  org: string;
+  period: string;
+  tags: CaseStudyTag[];
+  headlineMetric: string;
+  challenge: string;
+  approach: string;
+  outcome: string;
+  tools: { label: string; logo: LogoKey }[];
+}
+
+export interface CareerEntry {
   id: string;
   company: string;
   role: string;
@@ -12,11 +37,6 @@ export interface ExperienceItem {
   period: string;
   location: string;
   summary: string;
-  highlights: {
-    text: string;
-    metric?: string;
-  }[];
-  stack: string[];
 }
 
 export interface PipelineStage {
@@ -26,12 +46,19 @@ export interface PipelineStage {
   description: string;
   input: string;
   output: string;
-  tools: string[];
+  tools: { label: string; logo: LogoKey }[];
 }
 
-export interface SkillGroup {
+export interface ToolItem {
+  label: string;
+  logo: LogoKey;
+  note?: string;
+}
+
+export interface ToolGroup {
   category: string;
-  items: string[];
+  subtitle: string;
+  items: ToolItem[];
 }
 
 export interface EducationItem {
@@ -46,7 +73,7 @@ export const PROFILE = {
   domain: 'kartiksuvarna.me',
   title: 'QA Automation Engineer and SDET',
   location: 'Mumbai, India',
-  availability: 'Automation COE at Capgemini',
+  availability: 'Automation COE · Capgemini',
   email: 'kar7ik28@gmail.com',
   phone: '+91 99205 56987',
   phoneHref: 'tel:+919920556987',
@@ -56,35 +83,137 @@ export const PROFILE = {
   linkedinHandle: 'in/kartik-suvarna',
   resumeUrl: '/Kartik_Suvarna_QA_Resume.pdf',
   heroSummary:
-    'I build Playwright frameworks, test-migration agents, and multi-agent QA workflows that replace manual validation and keep enterprise releases moving.',
-  aboutNote:
-    'Recognized inside the Automation COE as a Playwright and AI Automation Subject Matter Expert — contributing to technical interviewing, hands-on training, and practical quality engineering across web, mobile, and API stacks.',
+    'I build Playwright frameworks, test-migration agents, and multi-agent QA workflows that replace repetitive manual checks and keep enterprise releases steady.',
+  aboutStory:
+    'At Capgemini’s Automation COE, I work across retail, supply-chain, and CRM programs — turning brittle legacy scripts and manual regression cycles into maintainable Playwright suites and agentic workflows. Outside delivery, I’m recognized as a Playwright and AI Automation SME, helping with technical interviewing and engineer training.',
+  aboutClosing:
+    'Before Capgemini, I spent a year interning at Dinesh Enterprises building a FastAPI and PostgreSQL product from the ground up — which shaped how I test both sides of the stack.',
 } as const;
+
+export const HERO_CHECKS: HeroCheck[] = [
+  { file: 'shopify-migration.spec.ts', detail: '1,000+ retail stores', status: '70%+ effort saved' },
+  { file: 'tosca-migrator.agent.ts', detail: 'Serenity & TOSCA to Playwright', status: '~60% faster' },
+  { file: 'salesforce-pom.spec.ts', detail: '70+ automated modules', status: '60% less regression' },
+];
 
 export const METRICS: Metric[] = [
   {
-    value: '1,000+',
+    target: 1000,
+    suffix: '+',
+    formatComma: true,
     label: 'Retail stores covered',
     context: 'Shopify migration Playwright suite',
   },
   {
-    value: '70%+',
+    target: 70,
+    suffix: '%+',
     label: 'Manual effort reduced',
     context: 'Two-engineer team supporting weekly deploys',
   },
   {
-    value: '60%',
+    target: 60,
+    suffix: '%',
     label: 'Faster migrations',
     context: 'TOSCA-to-Playwright conversion speed',
   },
   {
-    value: '70+',
+    target: 70,
+    suffix: '+',
     label: 'Salesforce modules',
     context: 'Reusable POMs, 60% less regression time',
   },
 ];
 
-export const EXPERIENCE: ExperienceItem[] = [
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: 'shopify-retail',
+    title: 'Shopify migration automation across 1,000+ stores',
+    org: 'Capgemini · Retail engagement',
+    period: '2025 – Present',
+    tags: ['Playwright'],
+    headlineMetric: '70%+ less manual effort',
+    challenge:
+      'Weekly deployments spanned Shopify Admin, Android POS, and downstream .NET applications — too wide for manual regression across more than a thousand retail stores.',
+    approach:
+      'Built a Playwright framework from scratch for web and API flows and paired it with Appium, WebdriverIO, and BrowserStack for Android POS coverage.',
+    outcome:
+      'Cut manual validation effort by over 70%, letting a lean two-engineer QA team support weekly releases with confidence.',
+    tools: [
+      { label: 'Playwright', logo: 'playwright' },
+      { label: 'TypeScript', logo: 'typescript' },
+      { label: 'Appium', logo: 'appium' },
+      { label: 'WebdriverIO', logo: 'webdriverio' },
+      { label: 'BrowserStack', logo: 'browserstack' },
+      { label: 'Shopify', logo: 'shopify' },
+    ],
+  },
+  {
+    id: 'agentic-migrations',
+    title: 'Agentic script migrations and multi-agent orchestration',
+    org: 'Capgemini · Supply-chain & UiPath partnership',
+    period: '2025 – Present',
+    tags: ['AI & Agents', 'Playwright'],
+    headlineMetric: '~60% faster conversion',
+    challenge:
+      'Legacy Serenity and TOSCA suites slowed modernization, while connecting test management directly to web and desktop script generation required manual handoffs.',
+    approach:
+      'Built a migrator agent converting Serenity scripts to Playwright for Dynamics 365 (with ReportPortal, Zephyr, and GitHub Actions), led TOSCA-to-Playwright conversion, and orchestrated multi-agent flows via Microsoft Agent Framework and UiPath Maestro.',
+    outcome:
+      'Accelerated TOSCA-to-Playwright conversion by roughly 60% and connected UiPath Test Manager directly to automated script generation.',
+    tools: [
+      { label: 'Microsoft Agent Framework', logo: 'microsoft' },
+      { label: 'UiPath Maestro', logo: 'uipath' },
+      { label: 'TOSCA', logo: 'tosca' },
+      { label: 'Playwright', logo: 'playwright' },
+      { label: 'ReportPortal', logo: 'reportportal' },
+      { label: 'GitHub Actions', logo: 'githubactions' },
+    ],
+  },
+  {
+    id: 'salesforce-pom',
+    title: 'Reusable Page Object Models for Salesforce regression',
+    org: 'Capgemini · CRM engagement',
+    period: '2025 – Present',
+    tags: ['Playwright'],
+    headlineMetric: '60% less regression time',
+    challenge:
+      'Broad CRM workflows lacked automated coverage and reusable abstractions, forcing slow manual regression passes across every release.',
+    approach:
+      'Authored the underlying functional test cases and automated 70+ Salesforce modules in Playwright using modular, reusable Page Object Models and fixtures.',
+    outcome:
+      'Reduced regression testing time by 60% while keeping selectors and page flows straightforward to maintain.',
+    tools: [
+      { label: 'Playwright', logo: 'playwright' },
+      { label: 'TypeScript', logo: 'typescript' },
+      { label: 'Salesforce', logo: 'salesforce' },
+      { label: 'Page Object Model', logo: 'pom' },
+      { label: 'Playwright fixtures', logo: 'fixtures' },
+    ],
+  },
+  {
+    id: 'dinesh-platform',
+    title: 'Catalogue, quotation workflow, and CI regression gate',
+    org: 'Dinesh Enterprises · Internship',
+    period: 'Apr 2024 – Mar 2025',
+    tags: ['Full-stack', 'Playwright'],
+    headlineMetric: '5,000+ SKUs digitized',
+    challenge:
+      'Sales and warehouse teams relied on disconnected spreadsheet handoffs to track 5,000+ metallic parts, hose-pipe SKUs, customer pricing, and stock.',
+    approach:
+      'Built a Python/FastAPI service backed by PostgreSQL with role-based access and quotation-to-order tracking, then gated releases with unit, API integration, and Playwright E2E tests in GitHub Actions.',
+    outcome:
+      'Replaced spreadsheet handoffs with one shared application and caught search, pricing, and order regressions before deployment.',
+    tools: [
+      { label: 'Python', logo: 'python' },
+      { label: 'FastAPI', logo: 'fastapi' },
+      { label: 'PostgreSQL', logo: 'postgresql' },
+      { label: 'Playwright', logo: 'playwright' },
+      { label: 'GitHub Actions', logo: 'githubactions' },
+    ],
+  },
+];
+
+export const CAREER_TIMELINE: CareerEntry[] = [
   {
     id: 'capgemini',
     company: 'Capgemini',
@@ -93,42 +222,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: 'Aug 2025 – Present',
     location: 'Mumbai, India',
     summary:
-      'Delivering enterprise web, mobile, and API test automation alongside migration agents and multi-agent workflows across retail, supply-chain, and CRM engagements.',
-    highlights: [
-      {
-        text: 'Built a Playwright framework from scratch for a retail Shopify migration spanning 1,000+ stores, enabling a two-engineer QA team to support weekly deployments.',
-        metric: '70%+ less manual effort',
-      },
-      {
-        text: 'Delivered end-to-end web, mobile, and API automation across Shopify Admin, Android POS, and downstream .NET services using Playwright, Appium, WebdriverIO, and BrowserStack.',
-      },
-      {
-        text: 'Built a migrator agent to convert legacy Serenity scripts to Playwright for a supply-chain client’s Microsoft Dynamics 365 application, wired into ReportPortal, Zephyr, and GitHub Actions.',
-      },
-      {
-        text: 'Built agents with Microsoft Agent Framework for a UiPath partnership, orchestrating a multi-agent workflow via UiPath Maestro from Test Manager to web and desktop script generation.',
-      },
-      {
-        text: 'Led a TOSCA-to-Playwright migration initiative and established reusable conversion patterns for engineering teams.',
-        metric: '~60% faster conversion',
-      },
-      {
-        text: 'Automated 70+ Salesforce modules using Playwright and reusable Page Object Models while authoring the underlying test cases.',
-        metric: '60% less regression time',
-      },
-    ],
-    stack: [
-      'Playwright',
-      'TypeScript',
-      'Appium',
-      'WebdriverIO',
-      'BrowserStack',
-      'Microsoft Agent Framework',
-      'UiPath Maestro',
-      'ReportPortal',
-      'Zephyr',
-      'GitHub Actions',
-    ],
+      'Web, mobile, and API automation, legacy-to-Playwright migration agents, multi-agent workflows, and SME mentoring/interviewing.',
   },
   {
     id: 'dinesh',
@@ -137,30 +231,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: 'Apr 2024 – Mar 2025',
     location: 'Mumbai, India',
     summary:
-      'Built an internal catalogue and quotation-to-order platform from the database up, paired with automated unit, API, and Playwright end-to-end regression checks.',
-    highlights: [
-      {
-        text: 'Developed a Python/FastAPI service backed by PostgreSQL for 5,000+ metallic parts and hose-pipe SKUs with search by part number, material, dimensions, and live stock.',
-      },
-      {
-        text: 'Built a quotation-to-order workflow with customer-specific pricing, stock checks, and order-status tracking, replacing spreadsheet handoffs with a shared web app.',
-      },
-      {
-        text: 'Implemented unit, API integration, and Playwright E2E tests covering search, quotation calculations, and order creation, gated via GitHub Actions before deployment.',
-      },
-      {
-        text: 'Added role-based access control and input validation, partnering directly with sales and warehouse users to resolve stock discrepancies and streamline order entry.',
-      },
-    ],
-    stack: [
-      'Python',
-      'FastAPI',
-      'PostgreSQL',
-      'REST APIs',
-      'Playwright',
-      'GitHub Actions',
-      'RBAC',
-    ],
+      'Full-stack FastAPI + PostgreSQL catalogue and quotation workflow with unit, API, and Playwright E2E CI checks.',
   },
 ];
 
@@ -168,7 +239,7 @@ export const AGENT_PROJECT = {
   title: 'AI-Driven Test Automation Agent',
   tag: 'Personal project',
   summary:
-    'A phased agent workflow built with Playwright CLI and GitHub Copilot that turns plain-English test scenarios into executable Playwright scripts, with CLI reconnaissance, locator recovery, reporting, and execution guardrails.',
+    'A phased agent workflow built with Playwright CLI and GitHub Copilot that converts natural-language test scenarios into executable Playwright scripts — featuring CLI reconnaissance, self-healing locators, automated reporting, and execution guardrails.',
   stages: [
     {
       id: 'recon',
@@ -178,125 +249,150 @@ export const AGENT_PROJECT = {
         'Runs Playwright CLI reconnaissance against the target flow to capture accessible roles, labels, and state transitions before writing a single line of test code.',
       input: 'Plain-English scenario and target URL',
       output: 'Structured DOM snapshot and verified locator candidates',
-      tools: ['Playwright CLI', 'Accessibility tree'],
+      tools: [
+        { label: 'Playwright CLI', logo: 'playwright' },
+        { label: 'Playwright MCP', logo: 'mcp' },
+      ],
     },
     {
       id: 'generate',
       title: 'Generate',
-      short: 'Resilient script authoring',
+      short: 'Resilient authoring',
       description:
         'Uses GitHub Copilot guided by prompt constraints to emit maintainable TypeScript specs anchored on user-facing locators (getByRole, getByLabel) rather than brittle XPath.',
       input: 'Scenario steps and discovered locator map',
       output: 'Executable Playwright TypeScript spec',
-      tools: ['GitHub Copilot', 'Prompt engineering', 'TypeScript'],
+      tools: [
+        { label: 'GitHub Copilot', logo: 'copilot' },
+        { label: 'Prompt engineering', logo: 'prompt' },
+        { label: 'TypeScript', logo: 'typescript' },
+      ],
     },
     {
       id: 'execute',
       title: 'Execute',
-      short: 'Headless run and capture',
+      short: 'Isolated run and logs',
       description:
         'Executes the generated test suite in an isolated browser context, recording pass/fail status, trace artifacts, screenshots, and console errors automatically.',
       input: 'Generated .spec.ts suite',
       output: 'Trace, screenshots, and structured run report',
-      tools: ['Playwright Test', 'Automated reporting'],
+      tools: [
+        { label: 'Playwright', logo: 'playwright' },
+        { label: 'Allure / ReportPortal', logo: 'reportportal' },
+      ],
     },
     {
       id: 'heal',
       title: 'Self-Heal',
-      short: 'Locator recovery loop',
+      short: 'Locator recovery',
       description:
         'When a selector breaks after a UI shift, the recovery step re-inspects the live accessibility tree, ranks semantically equivalent targets, and proposes a clean patch.',
       input: 'Failed locator error and fresh DOM snapshot',
       output: 'Recovered locator diff flagged for review',
-      tools: ['Locator recovery', 'Playwright CLI'],
+      tools: [
+        { label: 'Playwright CLI', logo: 'playwright' },
+        { label: 'Claude', logo: 'claude' },
+      ],
     },
     {
       id: 'guardrails',
       title: 'Guardrails',
-      short: 'Human-in-the-loop safety',
+      short: 'Human-in-the-loop',
       description:
         'Constrains destructive actions, retry caps, and assertion integrity so the agent cannot silently weaken checks or loop endlessly on real application defects.',
       input: 'Candidate patch and execution policy',
       output: 'Verified artifact or explicit failure escalation',
-      tools: ['Execution guardrails', 'Policy checks'],
+      tools: [
+        { label: 'GitHub Actions', logo: 'githubactions' },
+        { label: 'BMAD Framework', logo: 'bmad' },
+      ],
     },
   ] satisfies PipelineStage[],
 };
 
-export const SKILL_GROUPS: SkillGroup[] = [
+export const TOOLBOX_GROUPS: ToolGroup[] = [
   {
     category: 'Languages',
-    items: ['TypeScript', 'JavaScript', 'Java', 'Python', 'SQL'],
+    subtitle: 'Daily scripting, framework code, and backend services',
+    items: [
+      { label: 'TypeScript', logo: 'typescript' },
+      { label: 'JavaScript', logo: 'javascript' },
+      { label: 'Java', logo: 'java' },
+      { label: 'Python', logo: 'python' },
+      { label: 'SQL', logo: 'sql' },
+    ],
   },
   {
     category: 'Automation and API testing',
+    subtitle: 'Web, mobile, desktop, and API verification',
     items: [
-      'Playwright',
-      'Selenium',
-      'Appium',
-      'WebdriverIO',
-      'TOSCA',
-      'UiPath',
-      'Cucumber',
-      'Postman',
-      'Bruno',
-    ],
-  },
-  {
-    category: 'Testing expertise',
-    items: [
-      'Functional',
-      'Regression',
-      'Integration',
-      'API',
-      'Mobile',
-      'Cross-browser',
-      'E2E testing',
-      'Test case design',
-      'STLC and SDLC',
-    ],
-  },
-  {
-    category: 'Backend, data, and architecture',
-    items: [
-      'FastAPI',
-      'PostgreSQL',
-      'REST APIs',
-      'JSON',
-      'Page Object Model (POM)',
-      'Playwright fixtures',
-      'Data-driven testing',
+      { label: 'Playwright', logo: 'playwright' },
+      { label: 'Selenium', logo: 'selenium' },
+      { label: 'Appium', logo: 'appium' },
+      { label: 'WebdriverIO', logo: 'webdriverio' },
+      { label: 'TOSCA', logo: 'tosca' },
+      { label: 'UiPath', logo: 'uipath' },
+      { label: 'Cucumber', logo: 'cucumber' },
+      { label: 'Postman', logo: 'postman' },
+      { label: 'Bruno', logo: 'bruno' },
     ],
   },
   {
     category: 'AI and agentic development',
+    subtitle: 'Migration agents, MCP tooling, and orchestration',
     items: [
-      'GitHub Copilot',
-      'Claude',
-      'Microsoft Agent Framework',
-      'UiPath Maestro',
-      'Playwright CLI',
-      'Playwright MCP',
-      'BMAD Framework',
-      'Prompt engineering',
+      { label: 'GitHub Copilot', logo: 'copilot' },
+      { label: 'Claude', logo: 'claude' },
+      { label: 'Microsoft Agent Framework', logo: 'microsoft' },
+      { label: 'UiPath Maestro', logo: 'uipath' },
+      { label: 'Playwright CLI', logo: 'playwright' },
+      { label: 'Playwright MCP', logo: 'mcp' },
+      { label: 'BMAD Framework', logo: 'bmad' },
+      { label: 'Prompt engineering', logo: 'prompt' },
     ],
   },
   {
-    category: 'Tools and platforms',
+    category: 'Backend, data, and design patterns',
+    subtitle: 'Building APIs and maintainable test architecture',
     items: [
-      'Git',
-      'GitHub Actions',
-      'JIRA',
-      'Zephyr',
-      'BrowserStack',
-      'ReportPortal',
-      'Allure',
-      'Android Studio',
-      'UiPath Test Manager',
-      'Shopify',
-      'Salesforce',
+      { label: 'FastAPI', logo: 'fastapi' },
+      { label: 'PostgreSQL', logo: 'postgresql' },
+      { label: 'REST APIs', logo: 'api' },
+      { label: 'JSON', logo: 'json' },
+      { label: 'Page Object Model', logo: 'pom' },
+      { label: 'Playwright fixtures', logo: 'fixtures' },
     ],
   },
+  {
+    category: 'CI/CD, reporting, and platforms',
+    subtitle: 'Delivery pipelines, test management, and enterprise ecosystems',
+    items: [
+      { label: 'Git', logo: 'git' },
+      { label: 'GitHub Actions', logo: 'githubactions' },
+      { label: 'JIRA', logo: 'jira' },
+      { label: 'Zephyr', logo: 'zephyr' },
+      { label: 'BrowserStack', logo: 'browserstack' },
+      { label: 'ReportPortal', logo: 'reportportal' },
+      { label: 'Allure', logo: 'allure' },
+      { label: 'Android Studio', logo: 'androidstudio' },
+      { label: 'UiPath Test Manager', logo: 'uipath' },
+      { label: 'Shopify', logo: 'shopify' },
+      { label: 'Salesforce', logo: 'salesforce' },
+    ],
+  },
+];
+
+export const TESTING_PRACTICES = [
+  'Functional',
+  'Regression',
+  'Integration',
+  'API',
+  'Mobile',
+  'Cross-browser',
+  'End-to-end (E2E)',
+  'Test case design',
+  'Data-driven testing',
+  'STLC and SDLC',
 ];
 
 export const EDUCATION: EducationItem[] = [

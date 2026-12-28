@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Check, Copy } from 'lucide-react';
 import { useBestScores, type GameId } from '../../hooks/useBestScores';
+import { EASE_UI, Reveal } from '../MotionPrimitives';
 import { LocatorArena } from './LocatorArena';
 import { SpotTheBug } from './SpotTheBug';
 import { BoundaryBlitz } from './BoundaryBlitz';
@@ -57,16 +59,16 @@ export function QaLab() {
   return (
     <section
       id="qa-lab"
-      className="border-t border-b border-[var(--border)] bg-[var(--surface-subtle)]"
+      className="border-t border-[var(--border)] bg-[var(--bg)]"
     >
       <div className="mx-auto max-w-[1160px] px-6 py-20 sm:px-8 sm:py-28">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-3xl font-medium tracking-[-0.02em] text-[var(--ink)] sm:text-4xl">
-              QA Lab
+              Try the QA Lab
             </h2>
             <p className="mt-3 max-w-[56ch] text-base leading-[1.6] text-[var(--ink-secondary)]">
-              Three short browser challenges built around real SDET habits. Scores save locally in your browser.
+              Three quick browser challenges built around real SDET habits — resilient locators, exploratory bug hunting, and boundary testing. Scores save locally.
             </p>
           </div>
 
@@ -75,8 +77,9 @@ export function QaLab() {
               <span className="font-mono text-xs text-[var(--ink-secondary)] tabular-nums">
                 Best total: {totalBest}
               </span>
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.96 }}
                 onClick={handleCopySummary}
                 className="btn-secondary inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium cursor-pointer"
               >
@@ -91,14 +94,13 @@ export function QaLab() {
                     Share scores
                   </>
                 )}
-              </button>
+              </motion.button>
             </div>
           )}
-        </div>
+        </Reveal>
 
-        {/* Interactive game workbench */}
-        <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
-          {/* Clean underline tab bar */}
+        <Reveal delay={0.08} className="mt-10 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+          {/* Animated sliding underline tabs */}
           <div
             role="tablist"
             aria-label="QA Lab mini-games"
@@ -119,11 +121,13 @@ export function QaLab() {
                   className={`relative flex flex-1 items-center justify-between gap-3 px-6 py-4 text-left transition-colors duration-150 ease-ui cursor-pointer ${
                     isActive
                       ? 'bg-[var(--surface)] text-[var(--ink)]'
-                      : 'bg-[var(--bg)] text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+                      : 'bg-[var(--surface-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink)]'
                   }`}
                 >
                   {isActive && (
-                    <span
+                    <motion.span
+                      layoutId="qaLabTabUnderline"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                       className="absolute right-0 bottom-0 left-0 h-0.5 bg-[var(--accent)]"
                       aria-hidden="true"
                     />
@@ -142,33 +146,39 @@ export function QaLab() {
             })}
           </div>
 
-          {/* Active game panel */}
-          <div
-            role="tabpanel"
-            id={`qalab-panel-${activeGame}`}
-            aria-labelledby={`qalab-tab-${activeGame}`}
-            className="p-6 sm:p-8"
-          >
-            {activeGame === 'locator' && (
-              <LocatorArena
-                bestScore={bestScores.locator}
-                onComplete={(score, total) => recordScore('locator', score, total)}
-              />
-            )}
-            {activeGame === 'bugs' && (
-              <SpotTheBug
-                bestScore={bestScores.bugs}
-                onComplete={(score, total) => recordScore('bugs', score, total)}
-              />
-            )}
-            {activeGame === 'boundary' && (
-              <BoundaryBlitz
-                bestScore={bestScores.boundary}
-                onComplete={(score, total) => recordScore('boundary', score, total)}
-              />
-            )}
-          </div>
-        </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeGame}
+              role="tabpanel"
+              id={`qalab-panel-${activeGame}`}
+              aria-labelledby={`qalab-tab-${activeGame}`}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: EASE_UI }}
+              className="p-6 sm:p-8"
+            >
+              {activeGame === 'locator' && (
+                <LocatorArena
+                  bestScore={bestScores.locator}
+                  onComplete={(score, total) => recordScore('locator', score, total)}
+                />
+              )}
+              {activeGame === 'bugs' && (
+                <SpotTheBug
+                  bestScore={bestScores.bugs}
+                  onComplete={(score, total) => recordScore('bugs', score, total)}
+                />
+              )}
+              {activeGame === 'boundary' && (
+                <BoundaryBlitz
+                  bestScore={bestScores.boundary}
+                  onComplete={(score, total) => recordScore('boundary', score, total)}
+                />
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </Reveal>
       </div>
     </section>
   );

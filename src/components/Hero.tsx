@@ -1,45 +1,124 @@
-import { PROFILE } from '../data/portfolio';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { CheckCircle2 } from 'lucide-react';
+import { HERO_CHECKS, PROFILE } from '../data/portfolio';
+import { EASE_UI } from './MotionPrimitives';
+import { ToolLogo } from './ToolLogo';
 
 export function Hero() {
+  const [checkIdx, setCheckIdx] = useState(0);
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    if (prefersReduced) return;
+    const id = window.setInterval(() => {
+      setCheckIdx((prev) => (prev + 1) % HERO_CHECKS.length);
+    }, 3600);
+    return () => window.clearInterval(id);
+  }, [prefersReduced]);
+
+  const currentCheck = HERO_CHECKS[checkIdx];
+
   return (
     <section
       id="top"
-      className="mx-auto max-w-[1160px] px-6 pt-16 pb-16 sm:px-8 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24"
+      className="mx-auto max-w-[1160px] px-6 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-24 lg:pt-24"
     >
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="hero-enter lg:col-span-7">
-          <h1 className="text-4xl font-medium tracking-[-0.025em] leading-[1.06] text-[var(--ink)] sm:text-5xl lg:text-[64px]">
+        <div className="lg:col-span-7">
+          <motion.h1
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE_UI }}
+            className="text-4xl font-medium tracking-[-0.025em] leading-[1.06] text-[var(--ink)] sm:text-5xl lg:text-[64px]"
+          >
             {PROFILE.name}
-          </h1>
+          </motion.h1>
 
-          <p className="mt-4 text-lg font-normal text-[var(--ink-secondary)] sm:text-xl">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.06, ease: EASE_UI }}
+            className="mt-4 text-lg font-normal text-[var(--ink-secondary)] sm:text-xl"
+          >
             {PROFILE.title} in {PROFILE.location}
-          </p>
+          </motion.p>
 
-          <p className="mt-6 max-w-[54ch] text-base leading-[1.65] text-[var(--ink-secondary)] sm:text-[17px]">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.12, ease: EASE_UI }}
+            className="mt-6 max-w-[54ch] text-base leading-[1.65] text-[var(--ink-secondary)] sm:text-[17px]"
+          >
             {PROFILE.heroSummary}
-          </p>
+          </motion.p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.18, ease: EASE_UI }}
+            className="mt-9 flex flex-wrap items-center gap-3"
+          >
+            <motion.a
+              whileTap={{ scale: 0.98 }}
               href="#work"
               className="btn-primary inline-flex h-11 items-center justify-center rounded-lg px-5 text-sm font-medium"
             >
-              See selected work
-            </a>
-            <a
+              Explore case studies
+            </motion.a>
+            <motion.a
+              whileTap={{ scale: 0.98 }}
               href="#qa-lab"
               className="btn-secondary inline-flex h-11 items-center justify-center rounded-lg px-5 text-sm font-medium"
             >
-              Open QA Lab
-            </a>
-          </div>
+              Play QA Lab
+            </motion.a>
+          </motion.div>
+
+          {/* Quiet animated Playwright spec readout reflecting real engagements */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.28, ease: EASE_UI }}
+            className="mt-10 border-t border-[var(--border)] pt-5"
+          >
+            <div className="flex min-h-[24px] flex-col gap-1.5 overflow-hidden sm:flex-row sm:items-center sm:gap-3">
+              <span className="group inline-flex shrink-0 items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+                <ToolLogo logo="playwright" size={16} />
+                Recent run
+              </span>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentCheck.file}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.26, ease: EASE_UI }}
+                  className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono text-xs"
+                >
+                  <CheckCircle2
+                    className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="text-[var(--ink)]">{currentCheck.file}</span>
+                  <span className="text-[var(--ink-muted)]">{currentCheck.detail}</span>
+                  <span className="text-[var(--accent)]">{currentCheck.status}</span>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </motion.div>
         </div>
 
-        {/* Seamless portrait matched to cool neutral ground */}
-        <div className="hero-enter-delay lg:col-span-5">
+        {/* Studio portrait seamlessly resting on cool neutral canvas */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.1, ease: EASE_UI }}
+          className="lg:col-span-5"
+        >
           <figure className="mx-auto max-w-[340px] lg:ml-auto lg:mr-0 lg:max-w-[380px]">
-            <div className="overflow-hidden rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border)]">
+            <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)]">
               <picture>
                 <source srcSet="/images/profile.webp" type="image/webp" />
                 <img
@@ -53,7 +132,7 @@ export function Hero() {
               </picture>
             </div>
           </figure>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

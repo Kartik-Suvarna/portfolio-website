@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('kartiksuvarna.me portfolio smoke suite', () => {
-  test('renders core profile, optimized images, and downloadable resume without console errors', async ({
+test.describe('kartiksuvarna.me v3 portfolio smoke suite', () => {
+  test('renders core narrative, images, logos, and downloadable resume without console errors', async ({
     page,
     request,
   }) => {
@@ -14,34 +14,38 @@ test.describe('kartiksuvarna.me portfolio smoke suite', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { level: 1, name: 'Kartik Suvarna' })).toBeVisible();
-    await expect(page.getByText('1,000+', { exact: true })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Capgemini' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Dinesh Enterprises' })).toBeVisible();
 
-    // Verify images load cleanly
+    // Portrait and Sogeti Yeti photo load cleanly
     const profileImg = page.getByRole('img', { name: /Portrait of Kartik Suvarna/i });
     await expect(profileImg).toBeVisible();
-    const profileWidth = await profileImg.evaluate((el: HTMLImageElement) => el.naturalWidth);
-    expect(profileWidth).toBeGreaterThan(0);
+    expect(await profileImg.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
 
     const yetiImg = page.getByRole('img', { name: /Sogeti Yeti mascot/i });
     await yetiImg.scrollIntoViewIfNeeded();
     await expect(yetiImg).toBeVisible();
+    expect(await yetiImg.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
 
-    // Lightbox opens and closes with Escape
+    // Lightbox opens and closes cleanly
     await page.getByRole('button', { name: /Enlarge photo with the Sogeti Yeti mascot/i }).click();
     await expect(page.getByRole('dialog', { name: /Photo with Sogeti Yeti mascot/i })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toBeHidden();
 
+    // Official downloaded SVG logos respond 200 OK
+    for (const logo of ['playwright.svg', 'java.svg', 'salesforce.svg', 'browserstack.svg']) {
+      const res = await request.get(`/images/logos/${logo}`);
+      expect(res.status()).toBe(200);
+    }
+
     // Resume PDF asset responds 200 OK
     const resumeResponse = await request.get('/Kartik_Suvarna_QA_Resume.pdf');
     expect(resumeResponse.status()).toBe(200);
 
-    // Split AI skill entries present inside Technical stack
+    // Split AI skill entries present inside Tools and stack
     const stackSection = page.locator('#stack');
-    await expect(stackSection.getByText(/Claude/)).toBeVisible();
-    await expect(stackSection.getByText(/Microsoft Agent Framework/)).toBeVisible();
+    await stackSection.scrollIntoViewIfNeeded();
+    await expect(stackSection.getByText('Claude', { exact: true })).toBeVisible();
+    await expect(stackSection.getByText('Microsoft Agent Framework', { exact: true })).toBeVisible();
 
     expect(errors).toEqual([]);
   });
@@ -49,8 +53,7 @@ test.describe('kartiksuvarna.me portfolio smoke suite', () => {
   test('persists light/dark theme toggle across reload', async ({ page }) => {
     await page.goto('/');
     const initialTheme = await page.locator('html').getAttribute('data-theme');
-    const toggleBtn = page.getByRole('button', { name: /Switch to (dark|light) theme/i }).first();
-    await toggleBtn.click();
+    await page.getByRole('button', { name: /Switch to (dark|light) theme/i }).first().click();
     const nextTheme = await page.locator('html').getAttribute('data-theme');
     expect(nextTheme).not.toBe(initialTheme);
 
@@ -58,8 +61,17 @@ test.describe('kartiksuvarna.me portfolio smoke suite', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', nextTheme ?? 'dark');
   });
 
+  test('case study filter tabs narrow results smoothly', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#work').scrollIntoViewIfNeeded();
+    await page.getByRole('tab', { name: 'Full-stack' }).click();
+    await expect(page.getByRole('heading', { name: /Catalogue, quotation workflow/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Shopify migration automation/i })).toBeHidden();
+  });
+
   test('interactive AI agent workflow workbench switches stages', async ({ page }) => {
     await page.goto('/');
+    await page.locator('#lab').scrollIntoViewIfNeeded();
     await page.getByRole('tab', { name: /Self-Heal/i }).click();
     await expect(page.getByRole('heading', { name: /Stage 4 of 5 — Self-Heal/i })).toBeVisible();
 

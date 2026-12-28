@@ -72,6 +72,11 @@
     overflow-x: hidden;
   }
 
+  section[id],
+  footer[id] {
+    scroll-margin-top: 64px;
+  }
+
   code,
   pre,
   .font-mono {
